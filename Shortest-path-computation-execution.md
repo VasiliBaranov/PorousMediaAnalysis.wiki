@@ -1,3 +1,5 @@
+This page describes execution of the shortest paths computation, its API and several implications. It shall be read after the accompanying [Shortest path computation description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-description).
+
 # Program API
 
 The PorousMediaAnalysis program shall be run with the “-spd” option.
