@@ -125,3 +125,63 @@ This algorithm works as a series of breadth-first searches (due to the queue dat
 
 This implementation does not use explicit local iterations (the ones explained above), because breadth-first searches maintain them implicitly. So two-breadth first searches from different pore seeds (water sources) will meet at centers of plateaus between them.
 
+# Examples
+
+## Color coding
+
+EDT and CBR square values are stored directly in images. Image metadata only specify that these values shall be interpreted as CMYK colors. It allows inspecting the results visually and avoids any additional visualization overhead.
+
+EDT and CBR values are stored as unsigned integers (four bytes per pixel). CMYK color coding also requires exactly four bytes per pixel. Each byte represents a corresponding color: the first byte is cyan, the second one is magenta, the third one is yellow, and the last one is black. CMYK is subtractive scheme. I.e., zero value in a byte corresponds to a white pixel. The larger is the value, the more you “subtract” from the white color. So the value 255 in the byte for magenta is the strongest magenta. The value 255 in the entire integer (the byte for cyan is covered with ones, all other bytes are zero) corresponds to the pure cyan.
+
+This scheme leads to a certain peculiarity: the value 256 is represented as 1 in the byte for magenta + 1 in the byte for cyan (256 = 255 * 1 + 1), which means that neither magenta nor cyan are pronounced, and the pixel is almost white. It explains white “isosurface” lines in figures for EDT below and almost white containing ball radii in below.
+
+To make pore ids and shared pixel ids distinguishable, pore ids start from 127 (strong cyan) and are increased. When pore id reaches 255, the next one is 256 + 127 (strong cyan and strong magenta). It makes all the pores visible. Shared pixel type ids are started from the maximum value of unsigned integers and are decreased. It corresponds to black colors. Thus, pores and shared pixels are well distinguishable from each other and from white solid pixels.
+
+## First reconstruction
+
+http://www.sciencedirect.com/science/article/pii/S1369702114002533
+
+### Single 2D image
+
+Application of this algorithm to a single 2D image from Tibor's!!!
+
+A. Initial monolith. White is solid, black is void.
+
+B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+### 3D reconstruction
+
+Application of this algorithm to Tibor’s monolith (3D) is below:
+
+A. Initial monolith. White is solid, black is void.
+
+B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+## Kristof’s monolith
+
+http://www.sciencedirect.com/science/article/pii/S0021967311017924
+
+http://www.sciencedirect.com/science/article/pii/S0021967313013721
+
+A. Initial monolith. White is solid, black is void.
+
+B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
