@@ -60,15 +60,15 @@ If the exact configuration of these pores is not needed, the algorithm can simpl
 
 Let’s imagine that pixels in the image have the following containing ball radii:
 
-![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagationInit.png)
+![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagation/Init.png)
 
 There are two pores in this image: pore A to the left and pore B to the right. Pore A propagates earlier than pore B. After the propagation from pore A, the following pixels are assigned with the id of pore A (color represents pore A):
 
-![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagationLeft.png)
+![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagation/Left.png)
 
 After propagation from pore B, some pixels are marked as shared (grey), some belong purely to pore B (blue):
 
-![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagationRight.png)
+![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagation/Right.png)
 FIG 1. Illustration of propagation through containing ball radii (CBR)
 
 ## Watershed through containing ball radii
@@ -77,7 +77,7 @@ In 3D, the areas of shared pixels are much larger and sometimes even consume mor
 
 There are several variants of the watershed algorithm. One of them corresponds to searching for the basins of attraction (through steepest descent) for attractors in a relief which is coded by values in each pixel (in our case, in a CBR field, taken with a negative sign). This procedure will produce results very similar to the ones from the previous section. Indeed, let’s look again at FIG 1. Here, orange cells belong only to pore A (according to algorithm from the previous), blue cells belong only to pore B, grey cells are shared.
 
-FIGURE!!!!
+![Watershed incorrect](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/Watershed/Incorrect.png)
 
 Steepest descent from pixels with red border leads only to orange pixels. Steepest descent from pixels with green border leads only to blue pixels. But steepest descent from grey pixels with black boundaries will lead both to the left and to the right, thus, they will remain shared. In general, steepest descent decreases areas of shared plateaus by one pixel at boundaries of shared plateaus.
 
@@ -89,17 +89,19 @@ If the relief contains large plateaus, this algorithm will produce watershed lin
 
 Let’s say we have the system with the following “depths” of the relief (each cell is one pixel):
 
-FIGURE!!!!
+![Watershed init](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/Watershed/Init.png)
 
 Let’s assume there is pore A to the left of the image and pore B to the right of the image. If we do correct watershed propagation, we propagate through the central row at first from both pores. Both pores meet at the central cell. The next table depicts local iterations for both pores for water depth = 10 (color represents pore id, the grey cell is shared between two pores, empty cells are those pixels that have not been yet processed).
 
-FIGURE!!!!
+![Watershed first step](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/Watershed/FirstStep.png)
 
 Then we increase water level to reach depth = 5, and all the pixels which are neighbors of the filled pixels become filled as well.
 
+![Watershed second step](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/Watershed/SecondStep.png)
+
 ### Watershed implementation
 
-To do watershed, we need some initial water sources positions. ADDDDDD!!!!
+To do watershed, we need some initial water sources positions. TODO: ADDDDDD!!!!
 
 If the entire system can be loaded into computer memory, the watershed algorithm looks like follows.
 We will use a special “hierarchical queue”, a typical data structure used in the watershed implementations.(Bieniek & Moga 2000; Meyer 1994; Meyer & Beucher 1990). It is a vector of queues of pixels to visit. Each queue contains pixels with the same depth (i.e., the containing ball radius). The index of the vector represents the depth of the pixels in the queue. The length of the queue is the maximum containing ball radius (or the maximum Euclidean distance) encountered in the monolith (it is known from previous steps). We could increase it by one (one additional element for zero distance), but pixels with zero distance are never processed, as they are solids.
@@ -147,13 +149,23 @@ Application of this algorithm to a single 2D image from Tibor's!!!
 
 A. Initial monolith. White is solid, black is void.
 
+![Polymer monolith 2D. Reconstruction](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith2D/Init.png)
+
 B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+![Polymer monolith 2D. Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith2D/EuclideanDistanceTransform.png)
 
 C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
+![Polymer  monolith 2D. Containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith2D/ContainingBallRadii.png)
+
 D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
+![Polymer  monolith 2D. Pore ids and shared pixel types ids](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith2D/PoreThroatsInit.png)
+
 E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+![Polymer  monolith 2D. Pore ids and shared pixel types ids after watershed](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith2D/PoreThroatsWatershed.png)
 
 ### 3D reconstruction
 
@@ -161,13 +173,23 @@ Application of this algorithm to Tibor’s monolith (3D) is below:
 
 A. Initial monolith. White is solid, black is void.
 
+![Polymer monolith 3D. Reconstruction](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith3D/Init.png)
+
 B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+![Polymer monolith 3D. Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith3D/EuclideanDistanceTransform.png)
 
 C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
+![Polymer  monolith 3D. Containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith3D/ContainingBallRadii.png)
+
 D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
+![Polymer  monolith 3D. Pore ids and shared pixel types ids](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith3D/PoreThroatsInit.png)
+
 E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+![Polymer  monolith 3D. Pore ids and shared pixel types ids after watershed](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/PolymerMonolith3D/PoreThroatsWatershed.png)
 
 ## Kristof’s monolith
 
@@ -175,13 +197,25 @@ http://www.sciencedirect.com/science/article/pii/S0021967311017924
 
 http://www.sciencedirect.com/science/article/pii/S0021967313013721
 
+Application of this algorithm to Tibor’s monolith (3D) is below:
+
 A. Initial monolith. White is solid, black is void.
+
+![Silica monolith. Reconstruction](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/SilicaMonolith/Init.png)
 
 B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
+![Silica monolith. Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/SilicaMonolith/EuclideanDistanceTransform.png)
+
 C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
+
+![Silica monolith. Containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/SilicaMonolith/ContainingBallRadii.png)
 
 D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
+![Silica monolith. Pore ids and shared pixel types ids](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/SilicaMonolith/PoreThroatsInit.png)
+
 E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
+
+![Silica monolith. Pore ids and shared pixel types ids after watershed](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Wiki/Images/SilicaMonolith/PoreThroatsWatershed.png)
 
