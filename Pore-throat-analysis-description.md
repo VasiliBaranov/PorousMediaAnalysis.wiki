@@ -61,3 +61,12 @@ If the exact configuration of these pores is not needed, the algorithm can simpl
 Let’s imagine that pixels in the image have the following containing ball radii:
 
 ![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagationInit.png)
+
+There are two pores in this image: pore A to the left and pore B to the right. Pore A propagates earlier than pore B. After the propagation from pore A, the following pixels are assigned with the id of pore A (color represents pore A):
+
+![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagationLeft.png)
+
+After propagation from pore B, some pixels are marked as shared (grey), some belong purely to pore B (blue):
+
+![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagationRight.png)
+
