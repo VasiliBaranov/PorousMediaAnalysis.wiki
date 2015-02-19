@@ -113,18 +113,18 @@ This stage creates two additional files, _pores.txt_ and _sharedPixelTypes.txt_.
 
 _pores.txt_ file format in the first line looks like: “PoreId SeedX SeedY SeedZ SeedRadiusSquare IsBoundaryPore Volume”. Here,
 
-1. PoreId—pore id, as found in pixels of tiff images in the _PoreThroatIds_ folder
-1. SeedX SeedY SeedZ— the center of the containing ball, from which pore propagation started (the seed pixel and the seed ball)
-1. SeedRadiusSquare—radius square (in pixels) of the seed containing ball
-1. IsBoundaryPore—value of zero or one. One is used for pores, whose pixels reach the boundaries of the monolith. Thus, their coordination number and volume may be determined incorrectly.
-1. Volume—volume of a pore in pixels. Pixels that are shared with other pores are not included.
+1. **PoreId**—pore id, as found in pixels of tiff images in the _PoreThroatIds_ folder
+1. **SeedX SeedY SeedZ**— the center of the containing ball, from which pore propagation started (the seed pixel and the seed ball)
+1. **SeedRadiusSquare**—radius square (in pixels) of the seed containing ball
+1. **IsBoundaryPore**—value of zero or one. One is used for pores, whose pixels reach the boundaries of the monolith. Thus, their coordination number and volume may be determined incorrectly.
+1. **Volume**—volume of a pore in pixels. Pixels that are shared with other pores are not included.
 
 _sharedPixelTypes.txt_ format in the first line looks like: “SharedPixelTypeId; Volume; PoreId1 PoreId2 ...”. 
 Here,
 
-1. SharedPixelTypeId—shared pixel type id, as found in pixels of tiff images in the _PoreThroatIds_ folder
-1. Volume—the number of pixels that belong to this shared pixel type
-1. PoreId1 PoreId2… — ids of pores that are shared with pixels of this type (these ids are separated with spaces)
+1. **SharedPixelTypeId**—shared pixel type id, as found in pixels of tiff images in the _PoreThroatIds_ folder
+1. **Volume**—the number of pixels that belong to this shared pixel type
+1. **PoreId1 PoreId2…** — ids of pores that are shared with pixels of this type (these ids are separated with spaces)
 
 ### Watershed segmentation
 
@@ -158,11 +158,11 @@ Number of threads: 64
 
 Here,
 
-1. Resolution of initial images—three floating-point or integer values. Size of pixels in initial images. This size can be in arbitrary units (e.g., nanometers). The monolith will be resampled so that pixels are cubic, one side of a cube will be equal to the minimum of these values. X is the axis from top to bottom in images, Y is the axis from left to right, Z is the axis along which different images are placed. XY axes do not follow usual convention for images, but they follow a usual matrix notation: a pixel with X=5 and Y=10 can be accessed as image[5, 10].
-2. Available memory in megabytes—integer. Amount of random access memory available to the program. All the data arrays (parts of images) that will be read by the program will not consume altogether at any point of time more than this amount or memory. Some additional data structures may nevertheless slightly overcome this threshold.
-3. Max ratio of pore radius to seed radius—integer of floating-point value. It specifies what is the expected ratio of distance from pore center to the last pore pixel (pore radius) to the radius of the containing ball from which the pore starts (seed radius). After detecting maximum Euclidean distance, we can estimate maximum pore radius (by multiplying maximum Euclidean distance to this ratio). Then, we can select margins of image chunks for initial pore propagation: even if a pore seed is on the boundary of a chunk, this pore will never spread outside the margins of this chunk, so we will detect all the pore pixels correctly. If you specified enough memory to process all the images in one chunk at all the program stages, this parameter is not important, as margins for chunks are not needed
-4. Use D3Q7 stencil—a value of zero or one. “One” specifies that pixels with numbers from 1 to 6 in a [D3Q7](http://heattransfer.asmedigitalcollection.asme.org/data/Journals/JHTRAO/928402/ht_136_01_012403_f001.png) [lattice](http://en.wikipedia.org/wiki/Lattice_Boltzmann_methods#Lattices_and_the_DnQm_classification) will be considered as neighbors of a pixel with number zero. By default, pixels with numbers from 1 to 27 in a [D3Q27](http://www.frontiersin.org/files/Articles/81408/fphy-02-00022-HTML/image_m/fphy-02-00022-g001.jpg) lattice are considered as neighbors of a pixel with number zero. Neighboring pixels are searched for during initial pore propagation and watershed segmentation.
-5. Number of threads—integer. This value specifies, how many threads the program shall use in those steps that support multithreading (currently these are Euclidean distance transform and Finding containing balls)
+1. **Resolution of initial images**—three floating-point or integer values. Size of pixels in initial images. This size can be in arbitrary units (e.g., nanometers). The monolith will be resampled so that pixels are cubic, one side of a cube will be equal to the minimum of these values. X is the axis from top to bottom in images, Y is the axis from left to right, Z is the axis along which different images are placed. XY axes do not follow usual convention for images, but they follow a usual matrix notation: a pixel with X=5 and Y=10 can be accessed as image[5, 10].
+2. **Available memory in megabytes**—integer. Amount of random access memory available to the program. All the data arrays (parts of images) that will be read by the program will not consume altogether at any point of time more than this amount or memory. Some additional data structures may nevertheless slightly overcome this threshold.
+3. **Max ratio of pore radius to seed radius**—integer of floating-point value. It specifies what is the expected ratio of distance from pore center to the last pore pixel (pore radius) to the radius of the containing ball from which the pore starts (seed radius). After detecting maximum Euclidean distance, we can estimate maximum pore radius (by multiplying maximum Euclidean distance to this ratio). Then, we can select margins of image chunks for initial pore propagation: even if a pore seed is on the boundary of a chunk, this pore will never spread outside the margins of this chunk, so we will detect all the pore pixels correctly. If you specified enough memory to process all the images in one chunk at all the program stages, this parameter is not important, as margins for chunks are not needed
+4. **Use D3Q7 stencil**—a value of zero or one. “One” specifies that pixels with numbers from 1 to 6 in a [D3Q7](http://heattransfer.asmedigitalcollection.asme.org/data/Journals/JHTRAO/928402/ht_136_01_012403_f001.png) [lattice](http://en.wikipedia.org/wiki/Lattice_Boltzmann_methods#Lattices_and_the_DnQm_classification) will be considered as neighbors of a pixel with number zero. By default, pixels with numbers from 1 to 27 in a [D3Q27](http://www.frontiersin.org/files/Articles/81408/fphy-02-00022-HTML/image_m/fphy-02-00022-g001.jpg) lattice are considered as neighbors of a pixel with number zero. Neighboring pixels are searched for during initial pore propagation and watershed segmentation.
+5. **Number of threads**—integer. This value specifies, how many threads the program shall use in those steps that support multithreading (currently these are Euclidean distance transform and Finding containing balls)
 
 The last stage, watershed segmentation, does not produce meaningful results if all the necessary data arrays for the entire monolith cannot be loaded into memory (i.e., not images that store pixel types, but containing ball radii, Euclidean distance transforms, “_IsMaximumBall_” mask, and “_PoreThroatIdsWatershed_”).
 
