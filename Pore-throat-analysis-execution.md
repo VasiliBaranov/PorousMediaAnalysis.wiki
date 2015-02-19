@@ -52,9 +52,9 @@ Console parameter  | Short meaning or execution stage  | Meaning
 
 # Program execution
 
-The program searches recursively files “config.txt” in the working folder (the folder, from where the executable was called). The working folder is included in search. The structure of the configuration file is described later.
+The program searches recursively files “_config.txt_” in the working folder (the folder, from where the executable was called). The working folder is included in search. The structure of the configuration file is described later.
 
-The program expects a folder “Images” along with each configuration file. It shall contain images of monolith slices along the Z direction. Images shall be 8-bit tiff files. Value 255 (white) shall encode monolith pixels and value 0 shall encode void pixels.
+The program expects a folder “_Images_” along with each configuration file. It shall contain images of monolith slices along the Z direction. Images shall be 8-bit tiff files. Value 255 (white) shall encode monolith pixels and value 0 shall encode void pixels.
 
 Next sections specify what happens on each stage of program execution (each corresponds to a single console parameter). Stage “Remove Inner Balls” assumes that “Euclidean Distance Transform” has already been performed. Stage “Assign Pores and Throats” assumes that “Euclidean Distance Transform” and “Remove Inner Balls” have been performed.
 
@@ -68,9 +68,9 @@ Console parameter  | Created folders | Created files
 
 ## Euclidean Distance Transform
 
-If pixels are not cubic, the monolith is first resampled. Initial images are moved to a folder “Original” (created alongside the config.txt file and Images folder) and the folder “Images” is populated with resampled images. If the Original folder already exists, the program assumes that the Images folder contains the resampled monolith and the monolith is not resampled again.
+If pixels are not cubic, the monolith is first resampled. Initial images are moved to a folder “_Original_” (created alongside the _config.txt_ file and _Images_ folder) and the folder “_Images_” is populated with resampled images. If the _Original_ folder already exists, the program assumes that the _Images_ folder contains the resampled monolith and the monolith is not resampled again.
 
-EDT calculation results are stored in the “EuclideanDistanceSquares” folder. It contains images with the same names as in the “Images” folder. Each image in the EuclideanDistanceSquares folder contains Euclidean distance squares for pixels in a corresponding file from the Images folder.
+EDT calculation results are stored in the “_EuclideanDistanceSquares_” folder. It contains images with the same names as in the “_Images_” folder. Each image in the _EuclideanDistanceSquares_ folder contains Euclidean distance squares for pixels in a corresponding file from the _Images_ folder.
 
 EDT and square values are stored directly in images. Image metadata only specify that these values shall be interpreted as CMYK colors. It allows inspecting the results visually and avoids any additional visualization overhead.
 
@@ -82,14 +82,14 @@ Void pixels always have EDT value larger than zero. Solid pixels have exactly ze
 
 ## Remove Inner Balls
 
-At this stage, containing balls are found (or “inner” balls are removed). This stage creates several folders along with the config.txt files: ContainingBallRadiiSquares, ContainingBallCoordinatesX, ContainingBallCoordinatesY, and ContainingBallCoordinatesZ. Each of the folders has images with the same names as in the Images folder.
+At this stage, containing balls are found (or “inner” balls are removed). This stage creates several folders along with the _config.txt_ files: _ContainingBallRadiiSquares_, ContainingBallCoordinatesX, _ContainingBallCoordinatesY_, and _ContainingBallCoordinatesZ_. Each of the folders has images with the same names as in the _Images_ folder.
 
-For each pixel, ContainingBallRadiiSquares stores a value of a maximum radius square of a ball that covers this pixel. For each pixel, ContainingBallCoordinatesX, ContainingBallCoordinatesY, and ContainingBallCoordinatesZ store X-, Y-, and Z-coordinate of a center of this ball, respectively.
-Color coding for ContainingBallRadiiSquares is the same as for EuclideanDistanceSquares.
+For each pixel, _ContainingBallRadiiSquares_ stores a value of a maximum radius square of a ball that covers this pixel. For each pixel, _ContainingBallCoordinatesX_, _ContainingBallCoordinatesY_, and _ContainingBallCoordinatesZ_ store X-, Y-, and Z-coordinate of a center of this ball, respectively.
+Color coding for _ContainingBallRadiiSquares_ is the same as for _EuclideanDistanceSquares_.
 
-Containing ball coordinates are stored as integer values, each one consuming four bytes. They are also coded as CMYK colors. Different from EuclideanDistanceSquares, solid pixels are encoded with black colors (all the four bytes contain the value 255). This is necessary, as coordinates of containing ball centers can actually be zero, so we cannot encode solid pixels with zero ContainingBallCoordinatesX (Y or Z).
+Containing ball coordinates are stored as integer values, each one consuming four bytes. They are also coded as CMYK colors. Different from _EuclideanDistanceSquares_, solid pixels are encoded with black colors (all the four bytes contain the value 255). This is necessary, as coordinates of containing ball centers can actually be zero, so we cannot encode solid pixels with zero _ContainingBallCoordinatesX_ (Y or Z).
 
-On this stage, one more folder is created, IsMaximumBall. It contains images with the same names as “Images” folder. These images are grey-scale 8-bit images. Each pixel in these images may have one of three values:
+On this stage, one more folder is created, _IsMaximumBall_. It contains images with the same names as “_Images_” folder. These images are grey-scale 8-bit images. Each pixel in these images may have one of three values:
  
 1. zero (black)—corresponds to solid pixels
 1. 255 (white)—corresponds to void pixels that are centers of containing balls
@@ -103,32 +103,32 @@ This execution stage will perform both initial pore propagation and watershed se
 
 ### Initial pore propagation
 
-At this point, PoreThroatIds folder will be created. It contains images with the same names as “Images” folder. Each pixel contains the entity id, which this pixel was assigned to. Entity can be either a pore or a shared pixel (pixel, shared among several pores). Solid pixels contain zero values. IDs are integer numbers. As before, image metadata specifies that these integers shall be treated like CMYK images.
+At this point, _PoreThroatIds_ folder will be created. It contains images with the same names as “_Images_” folder. Each pixel contains the entity id, which this pixel was assigned to. Entity can be either a pore or a shared pixel (pixel, shared among several pores). Solid pixels contain zero values. IDs are integer numbers. As before, image metadata specifies that these integers shall be treated like CMYK images.
 
 To make pore ids and shared pixel ids distinguishable, pore ids start from 127 (strong cyan) and are increased. When pore id reaches 255, the next one is 256 + 127 (strong cyan and strong magenta). It makes all the pores visible. Shared pixel ids are started from the maximum value of unsigned integers and are decreased. It corresponds to black colors. Thus, pores and shared pixels are well distinguishable from each other and from white solid pixels.
 
 Shared pixels have the same ids, if they are shared among the same pores.
 
-This stage creates two additional files, pores.txt and sharedPixelTypes.txt. Both files are simple text ([csv](http://en.wikipedia.org/wiki/Comma-separated_values)) files. The first one specifies pore parameters and statistics (so that it is possible to retrieve pore starting pixel by pore id, for example). The second one specifies parameters of shared pixel types and which pores share this pixel type. Each line corresponds to a single pore or shared pixel type and the first line specifies the format of lines.
+This stage creates two additional files, _pores.txt_ and _sharedPixelTypes.txt_. Both files are simple text ([csv](http://en.wikipedia.org/wiki/Comma-separated_values)) files. The first one specifies pore parameters and statistics (so that it is possible to retrieve pore starting pixel by pore id, for example). The second one specifies parameters of shared pixel types and which pores share this pixel type. Each line corresponds to a single pore or shared pixel type and the first line specifies the format of lines.
 
-pores.txt file format in the first line looks like: “PoreId SeedX SeedY SeedZ SeedRadiusSquare IsBoundaryPore Volume”. Here,
+_pores.txt_ file format in the first line looks like: “PoreId SeedX SeedY SeedZ SeedRadiusSquare IsBoundaryPore Volume”. Here,
 
-1. PoreId—pore id, as found in pixels of tiff images in the PoreThroatIds folder
+1. PoreId—pore id, as found in pixels of tiff images in the _PoreThroatIds_ folder
 1. SeedX SeedY SeedZ— the center of the containing ball, from which pore propagation started (the seed pixel and the seed ball)
 1. SeedRadiusSquare—radius square (in pixels) of the seed containing ball
 1. IsBoundaryPore—value of zero or one. One is used for pores, whose pixels reach the boundaries of the monolith. Thus, their coordination number and volume may be determined incorrectly.
 1. Volume—volume of a pore in pixels. Pixels that are shared with other pores are not included.
 
-sharedPixelTypes.txt format in the first line looks like: “SharedPixelTypeId; Volume; PoreId1 PoreId2 ...”. 
+_sharedPixelTypes.txt_ format in the first line looks like: “SharedPixelTypeId; Volume; PoreId1 PoreId2 ...”. 
 Here,
 
-1. SharedPixelTypeId—shared pixel type id, as found in pixels of tiff images in the PoreThroatIds folder
+1. SharedPixelTypeId—shared pixel type id, as found in pixels of tiff images in the _PoreThroatIds_ folder
 1. Volume—the number of pixels that belong to this shared pixel type
 1. PoreId1 PoreId2… — ids of pores that are shared with pixels of this type (these ids are separated with spaces)
 
 ### Watershed segmentation
 
-At this point, PoreThroatIdsWatershed folder will be created, as well as poresWatershed.txt and sharedPixelTypesWatershed.txt. These files and folders have the same meaning and format as in the Initial pore propagation section, but only for another segmentation algorithm.
+At this point, _PoreThroatIdsWatershed_ folder will be created, as well as _poresWatershed.txt_ and _sharedPixelTypesWatershed.txt_. These files and folders have the same meaning and format as in the Initial pore propagation section, but only for another segmentation algorithm.
 
 ## Remarks
 
@@ -138,13 +138,13 @@ Currently there is no logic in the program to check existing folders and to chec
 
 There is no automatic cleaning up before stage execution as well. I.e., if your previous program run finished unexpectedly and some of the intermediate results are stored on disk in folders, it is necessary to delete these folders manually before running the stage again. You may find the folders you have to delete in TABLE 1 above.
 
-If monolith resampling was finished, you do not have to delete the Original folder, because then the images will be resampled twice.
+If monolith resampling was finished, you do not have to delete the _Original_ folder, because then the images will be resampled twice.
 
 The very first stage, -edt, creates one more additional file for internal usage, intermediateStatistics.txt. It is then updated by other stages. It shall not be deleted.
 
 # Configuration file
 
-Each monolith to be processed shall be accompanied with a config.txt file, which shall look somewhat like this:
+Each monolith to be processed shall be accompanied with a _config.txt_ file, which shall look somewhat like this:
 
 Resolution of initial images: 30 30 125.9
 
@@ -164,7 +164,7 @@ Here,
 4. Use D3Q7 stencil—a value of zero or one. “One” specifies that pixels with numbers from 1 to 6 in a [D3Q7](http://heattransfer.asmedigitalcollection.asme.org/data/Journals/JHTRAO/928402/ht_136_01_012403_f001.png) [lattice](http://en.wikipedia.org/wiki/Lattice_Boltzmann_methods#Lattices_and_the_DnQm_classification) will be considered as neighbors of a pixel with number zero. By default, pixels with numbers from 1 to 27 in a [D3Q27](http://www.frontiersin.org/files/Articles/81408/fphy-02-00022-HTML/image_m/fphy-02-00022-g001.jpg) lattice are considered as neighbors of a pixel with number zero. Neighboring pixels are searched for during initial pore propagation and watershed segmentation.
 5. Number of threads—integer. This value specifies, how many threads the program shall use in those steps that support multithreading (currently these are Euclidean distance transform and Finding containing balls)
 
-The last stage, watershed segmentation, does not produce meaningful results if all the necessary data arrays for the entire monolith cannot be loaded into memory (i.e., not images that store pixel types, but containing ball radii, Euclidean distance transforms, “IsMaximumBall” mask, and “PoreThroatIdsWatershed”).
+The last stage, watershed segmentation, does not produce meaningful results if all the necessary data arrays for the entire monolith cannot be loaded into memory (i.e., not images that store pixel types, but containing ball radii, Euclidean distance transforms, “_IsMaximumBall_” mask, and “_PoreThroatIdsWatershed_”).
 
 Currently, there is no way to omit the “Available memory in megabytes” option. If you are sure that you have enough random access memory to process the monolith, just specify an arbitrary very large integer number.  
 
