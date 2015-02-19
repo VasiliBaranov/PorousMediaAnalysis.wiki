@@ -12,7 +12,7 @@ This page describes the final version of the pore-throat analysis on a conceptua
 ## Euclidean distance transform
 Euclidean distance transform finds the distance to the closest solid pixel for each void pixel (i.e., the largest inscribed sphere).
 
-The algorithm works as described in the very beginning (only introduction) of the paper (Meijster et al. 2000). It can be made even faster, if the entire algorithm is implemented, but the program will be hardly understandable. 
+The algorithm works as described in the very beginning (only introduction) of the paper ([Meijster et al. 2000](http://link.springer.com/chapter/10.1007/0-306-47025-X_36)). It can be made even faster, if the entire algorithm is implemented, but the program will be hardly understandable. 
 
 As of 2014, there were the following good reviews of EDT algorithms: ([Fabbri et al. 2008](http://doi.acm.org/10.1145/1322432.1322434)) and ([Broek & Schouten 2011](http://repository.ubn.ru.nl/handle/2066/91729)).
 
