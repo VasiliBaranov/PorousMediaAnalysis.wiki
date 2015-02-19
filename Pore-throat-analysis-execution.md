@@ -109,7 +109,7 @@ To make pore ids and shared pixel ids distinguishable, pore ids start from 127 (
 
 Shared pixels have the same ids, if they are shared among the same pores.
 
-This stage creates two additional files, pores.txt and sharedPixelTypes.txt. Both files are simple text (csv) files. The first one specifies pore parameters and statistics (so that it is possible to retrieve pore starting pixel by pore id, for example). The second one specifies parameters of shared pixel types and which pores share this pixel type. Each line corresponds to a single pore or shared pixel type and the first line specifies the format of lines.
+This stage creates two additional files, pores.txt and sharedPixelTypes.txt. Both files are simple text ([csv](http://en.wikipedia.org/wiki/Comma-separated_values)) files. The first one specifies pore parameters and statistics (so that it is possible to retrieve pore starting pixel by pore id, for example). The second one specifies parameters of shared pixel types and which pores share this pixel type. Each line corresponds to a single pore or shared pixel type and the first line specifies the format of lines.
 
 pores.txt file format in the first line looks like: “PoreId SeedX SeedY SeedZ SeedRadiusSquare IsBoundaryPore Volume”. Here,
 
