@@ -14,11 +14,11 @@ Euclidean distance transform finds the distance to the closest solid pixel for e
 
 The algorithm works as described in the very beginning (only introduction) of the paper (Meijster et al. 2000). It can be made even faster, if the entire algorithm is implemented, but the program will be hardly understandable. 
 
-As of 2014, there were the following good reviews of EDT algorithms: (Fabbri et al. 2008) and (Broek & Schouten 2011). 
+As of 2014, there were the following good reviews of EDT algorithms: ([Fabbri et al. 2008](http://doi.acm.org/10.1145/1322432.1322434)) and ([Broek & Schouten 2011](http://repository.ubn.ru.nl/handle/2066/91729)).
 
-In the review of 2008, conclusion is the most valuable. It shows that the fastest are the algorithms of (Meijster et al. 2000) and (Maurer, C.R. et al. 2003). They are very similar in performance, but it seems that the algorithm of Maurer et. al. is much more complicated than that of Meijster et. al.
+In the review of 2008, conclusion is the most valuable. It shows that the fastest are the algorithms of ([Meijster et al. 2000](http://link.springer.com/chapter/10.1007/0-306-47025-X_36)) and ([Maurer, C.R. et al. 2003](http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?arnumber=1177156&abstractAccess=no&userType=inst)). They are very similar in performance, but it seems that the algorithm of Maurer et. al. is much more complicated than that of Meijster et. al.
 
-In the review of 2011, the most important are Table 3 and Figure 4. The FEED algorithm shall be excluded, as it is the one of the authors and it is not actually generic. The data show that the fastest exact EDT algorithms are the one of Maurer (and, automatically, Meijster) and a new algorithm, LLT (Lucet 2009). The last one is slightly faster, it uses the Legendre transform, but it seems to be easier for implementation than the one of Meijster.
+In the review of 2011, the most important are Table 3 and Figure 4. The FEED algorithm shall be excluded, as it is the one of the authors and it is not actually generic. The data show that the fastest exact EDT algorithms are the one of Maurer (and, automatically, Meijster) and a new algorithm, LLT ([Lucet 2009](http://www.sciencedirect.com/science/article/pii/S0262885606003647)). The last one is slightly faster, it uses the Legendre transform, but it seems to be easier for implementation than the one of Meijster.
 
 ## Finding containing sphere radii
 
@@ -26,7 +26,7 @@ Each pixel can be associated with a ball that is centered in this pixel and has 
 
 It is possible to assign to each void pixel the radius of the largest ball that covers this pixel. By doing so, we select the subset of balls that cover all the void pixels of the image. If a ball if fully contained by another larger ball, it will automatically be excluded, because all of the pixels of this contained ball will be assigned to the larger ball. Thus, we refer to the left balls as “containing”. Moreover, if a ball is fully covered by a union of two or more larger balls, it will also be excluded. Thus, containing balls form the minimum subset of balls that cover all the void pixels.
 
-Maximum balls, as defined in (Dong & Blunt 2009), are those balls for which there is not a single larger ball that covers a given maximum ball completely. Thus, containing balls form a subset of maximum balls. But they form a smaller and uniquely defined subset, because they also exclude those balls that are covered by a union of two or more larger balls.
+Maximum balls, as defined in ([Dong & Blunt 2009](http://link.aps.org/doi/10.1103/PhysRevE.80.036307)), are those balls for which there is not a single larger ball that covers a given maximum ball completely. Thus, containing balls form a subset of maximum balls. But they form a smaller and uniquely defined subset, because they also exclude those balls that are covered by a union of two or more larger balls.
 
 Thus, after assigning pixels to containing balls, each void pixel will possess a “containing ball radius” (CBR) that describes the vicinity of the pixel in a certain way, as it is the radius of the largest ball that contains this pixel. It is possible to view the three-dimensional field of CBR as a coarse-graining of the Euclidean distance field.
 
@@ -104,7 +104,7 @@ Then we increase water level to reach depth = 5, and all the pixels which are ne
 To do watershed, we need some initial water sources positions. TODO: ADDDDDD!!!!
 
 If the entire system can be loaded into computer memory, the watershed algorithm looks like follows.
-We will use a special “hierarchical queue”, a typical data structure used in the watershed implementations.(Bieniek & Moga 2000; Meyer 1994; Meyer & Beucher 1990). It is a vector of [queues](http://en.wikipedia.org/wiki/Queue_%28abstract_data_type%29) of pixels to visit. Each queue contains pixels with the same depth (i.e., the containing ball radius). The index of the vector represents the depth of the pixels in the queue. The length of the queue is the maximum containing ball radius (or the maximum Euclidean distance) encountered in the monolith (it is known from previous steps). We could increase it by one (one additional element for zero distance), but pixels with zero distance are never processed, as they are solids.
+We will use a special “hierarchical queue”, a typical data structure used in the watershed implementations.([Bieniek & Moga 2000](http://www.sciencedirect.com/science/article/pii/S0031320399001545); [Meyer 1994](http://www.sciencedirect.com/science/article/pii/0165168494900604); [Meyer & Beucher 1990](http://www.sciencedirect.com/science/article/pii/104732039090014M)). It is a vector of [queues](http://en.wikipedia.org/wiki/Queue_%28abstract_data_type%29) of pixels to visit. Each queue contains pixels with the same depth (i.e., the containing ball radius). The index of the vector represents the depth of the pixels in the queue. The length of the queue is the maximum containing ball radius (or the maximum Euclidean distance) encountered in the monolith (it is known from previous steps). We could increase it by one (one additional element for zero distance), but pixels with zero distance are never processed, as they are solids.
 
 We initialize this queue by putting known initial water source positions in queues with corresponding depths.
 
