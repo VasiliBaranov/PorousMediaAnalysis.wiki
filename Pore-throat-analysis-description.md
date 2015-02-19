@@ -41,14 +41,14 @@ After the CBR field is specified for all the pixels, it is possible to determine
 1. Analyze containing balls in the order of decreasing radii
   1. If the pixel at the center of the ball is still unset, set it to a new pore (otherwise propagation from a previous, larger pore has already covered this pixel and all the pixels that would have been achieved from it)
   1. Assign pore pixels recursively
-    * Find all neighboring pixels (according to a D3Q27 lattice), select void pixels with CBR <= the CBR of the current pixel
+    * Find all neighboring pixels (according to a [D3Q27](http://www.frontiersin.org/files/Articles/81408/fphy-02-00022-HTML/image_m/fphy-02-00022-g001.jpg) [lattice](http://en.wikipedia.org/wiki/Lattice_Boltzmann_methods#Lattices_and_the_DnQm_classification)), select void pixels with CBR <= the CBR of the current pixel
     * If the encountered pixel is empty, set it to the current pore, repeat the procedure recursively
     * If the encountered pixel already belongs to another pore, mark it as shared, belonging to the two pores, repeat the procedure recursively
     * If the encountered pixel is shared and does not contain the given pore, update the shared ball type to include the current pore, repeat the procedure recursively
     * If the encountered pixel belongs to the current pore, stop recursion
     * If the encountered pixel is shared and the shared pixel type contains the current pore, stop recursion
 
-This procedure is essentially equivalent to depth-first propagation along the pixels. This propagation can be replaced with a breadth-first search. It allows processing large images cell-by-cell.
+This procedure is essentially equivalent to [depth-first propagation](http://en.wikipedia.org/wiki/Depth-first_search) along the pixels. This propagation can be replaced with a [breadth-first search](http://en.wikipedia.org/wiki/Breadth-first_search). It allows processing large images cell-by-cell.
 
 Only those containing balls will start pores, which lie on locally maximum plateaus of the CBR field (no other pore will be able to reach pixels on such a plateau during propagation). If there are several containing balls on a plateau, only one of them will start a pore, other containing balls on this plateau will be covered by this pore before they will have been processed.
  
@@ -73,7 +73,7 @@ FIG 1. Illustration of propagation through containing ball radii (CBR)
 
 ## Watershed through containing ball radii
 
-In 3D, the areas of shared pixels are much larger and sometimes even consume more space than pores, which is of course not desired. Moreover, it makes coordination numbers unrealistic (pores spread largely and have a lot of connections with other pores). One of the possible solutions to the problem of too large coordination numbers is to modify the algorithm to produce somehow single-pixel shared boundaries. A natural solution is to implement a watershed segmentation algorithm.
+In 3D, the areas of shared pixels are much larger and sometimes even consume more space than pores, which is of course not desired. Moreover, it makes coordination numbers unrealistic (pores spread largely and have a lot of connections with other pores). One of the possible solutions to the problem of too large coordination numbers is to modify the algorithm to produce somehow single-pixel shared boundaries. A natural solution is to implement a [watershed segmentation algorithm](http://en.wikipedia.org/wiki/Watershed_%28image_processing%29).
 
 There are several variants of the watershed algorithm. One of them corresponds to searching for the basins of attraction (through steepest descent) for attractors in a relief which is coded by values in each pixel (in our case, in a CBR field, taken with a negative sign). This procedure will produce results very similar to the ones from the previous section. Indeed, let’s look again at FIG 1. Here, orange cells belong only to pore A (according to algorithm from the previous), blue cells belong only to pore B, grey cells are shared.
 
@@ -104,7 +104,7 @@ Then we increase water level to reach depth = 5, and all the pixels which are ne
 To do watershed, we need some initial water sources positions. TODO: ADDDDDD!!!!
 
 If the entire system can be loaded into computer memory, the watershed algorithm looks like follows.
-We will use a special “hierarchical queue”, a typical data structure used in the watershed implementations.(Bieniek & Moga 2000; Meyer 1994; Meyer & Beucher 1990). It is a vector of queues of pixels to visit. Each queue contains pixels with the same depth (i.e., the containing ball radius). The index of the vector represents the depth of the pixels in the queue. The length of the queue is the maximum containing ball radius (or the maximum Euclidean distance) encountered in the monolith (it is known from previous steps). We could increase it by one (one additional element for zero distance), but pixels with zero distance are never processed, as they are solids.
+We will use a special “hierarchical queue”, a typical data structure used in the watershed implementations.(Bieniek & Moga 2000; Meyer 1994; Meyer & Beucher 1990). It is a vector of [queues](http://en.wikipedia.org/wiki/Queue_%28abstract_data_type%29) of pixels to visit. Each queue contains pixels with the same depth (i.e., the containing ball radius). The index of the vector represents the depth of the pixels in the queue. The length of the queue is the maximum containing ball radius (or the maximum Euclidean distance) encountered in the monolith (it is known from previous steps). We could increase it by one (one additional element for zero distance), but pixels with zero distance are never processed, as they are solids.
 
 We initialize this queue by putting known initial water source positions in queues with corresponding depths.
 
@@ -123,7 +123,7 @@ Updating and adding neighbors looks as follows:
   1. if the neighbor is marked with another pore, mark it as shared (between the two pores), do not update queues (propagation stops at this pixel)
   1. if the neighbor is marked as shared, but does not contain the current pore, update the shared ball type to include the current pore, do not update queues
 
-This algorithm works as a series of breadth-first searches (due to the queue data structure), but each breadth-first search is restricted to pixels with the given CBR. We can only add starting pixels for breadth-first searches with lower depth (CBR).
+This algorithm works as a series of [breadth-first searches](http://en.wikipedia.org/wiki/Breadth-first_search) (due to the queue data structure), but each breadth-first search is restricted to pixels with the given CBR. We can only add starting pixels for breadth-first searches with lower depth (CBR).
 
 This implementation does not use explicit local iterations (the ones explained above), because breadth-first searches maintain them implicitly. So two-breadth first searches from different pore seeds (water sources) will meet at centers of plateaus between them.
 
