@@ -1,12 +1,12 @@
 # Algorithm
 
-I calculate the shortest distances for each void pixel in the monolith (except for pixels some unreachable cavities) from a certain single starting pixel.
+I calculate the [shortest distances](http://en.wikipedia.org/wiki/Shortest_path_problem) for each void pixel in the monolith (except for pixels some unreachable cavities) from a certain single starting pixel.
 
 The program operates as follows:
 
 1. The starting pixel is selected. It is a void pixel closest to the center of the monolith
 2. The monolith is represented as a graph. Each void pixel is a node of the graph. Pixels are connected to 26 neighboring void pixels. Distances to neighbors (weights on the graph edges) are real Euclidean distances between pixels
-3. Dijkstra’s shortest path algorithm is run over the monolith to determine shortest paths to each of the accessible void pixel. We terminate the run of the Dijkstra’s algorithm when there are no more void pixels accessible from the current initial pixel (though there may be inaccessible void pixels)
+3. [Dijkstra’s shortest path algorithm](http://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) is run over the monolith to determine shortest paths to each of the accessible void pixel. We terminate the run of the Dijkstra’s algorithm when there are no more void pixels accessible from the current initial pixel (though there may be inaccessible void pixels)
 4. If we could not reach all the six walls of the monolith, we select the next unprocessed void pixel as close to the center as possible and run the Dijkstra’s algorithm again, until we find a starting pixel that is in the cavity that contacts all the six monolith walls
 5. If there are no unprocessed void pixels and we have not reached all the six monolith walls  in a single propagation, the algorithm terminates
 
