@@ -2,16 +2,16 @@ This page describes the pore-throat analysis on a conceptual level.
 
 Table of contents:
 
-1. [Pore-throat detection algorithm](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#pore-throat-detection-algorithm)
-  1. [Steps overview](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#steps-overview)
-  1. [Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#euclidean-distance-transform)
-  1. [Finding containing sphere radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#finding-containing-sphere-radii)
-  1. [Initial pore propagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#initial-pore-propagation)
-  1. [Watershed through containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#watershed-through-containing-ball-radii)
-2. [Examples](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#examples)
-  1. [Color coding](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#color-coding)
-  1. [Polymer monolith](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#color-coding#polymer-monolith)
-  1. [Silica monolith](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#color-coding#silica-monolith)
+1. [Pore-throat detection algorithm](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#1-pore-throat-detection-algorithm)
+  1. [Steps overview](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#11-steps-overview)
+  1. [Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#12-euclidean-distance-transform)
+  1. [Finding containing sphere radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#13-finding-containing-sphere-radii)
+  1. [Initial pore propagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#14-initial-pore-propagation)
+  1. [Watershed through containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#15-watershed-through-containing-ball-radii)
+2. [Examples](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#2-examples)
+  1. [Color coding](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#21-color-coding)
+  1. [Polymer monolith](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#22-polymer-monolith)
+  1. [Silica monolith](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#23-silica-monolith)
 
 # 1. Pore-throat detection algorithm
 
