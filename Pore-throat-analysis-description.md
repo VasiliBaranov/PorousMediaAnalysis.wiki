@@ -160,27 +160,37 @@ To make pore ids and shared pixel ids distinguishable, pore ids start from 127 (
 
 ## 2.2. Polymer monolith
 
-http://www.sciencedirect.com/science/article/pii/S1369702114002533
+In this section, we describe the application of the program to the reconstructed sample—polymer monolith—which is described and analyzed in [this paper](http://www.sciencedirect.com/science/article/pii/S1369702114002533). At first, we will describe the application of the program to a single 2D slice of the monolith, because it is very visual. Then, we will describe the application of the program to the entire 3D reconstruction of this monolith.
 
 ### 2.2.1. Single 2D image
 
-Application of this algorithm to a single 2D image from Tibor's!!!
+Application of this algorithm to a single 2D slice of a polymer monolith.
+
+***
 
 A. Initial monolith. White is solid, black is void.
 
 ![Polymer monolith 2D. Reconstruction](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith2D/Init.png)
 
+***
+
 B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
 ![Polymer monolith 2D. Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith2D/EuclideanDistanceTransform.png)
+
+***
 
 C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
 ![Polymer  monolith 2D. Containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith2D/ContainingBallRadii.png)
 
+***
+
 D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
 ![Polymer  monolith 2D. Pore ids and shared pixel types ids](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith2D/PoresThroatsInit.png)
+
+***
 
 E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
@@ -188,23 +198,33 @@ E. Pore ids and shared pixel types ids after watershed segmentation. These value
 
 ### 2.2.2. 3D reconstruction
 
-Application of this algorithm to Tibor’s monolith (3D) is below:
+Application of this algorithm to the entire polymer monolith (in 3D) is below:
+
+***
 
 A. Initial monolith. White is solid, black is void.
 
 ![Polymer monolith 3D. Reconstruction](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith3D/Init.png)
 
+***
+
 B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
 ![Polymer monolith 3D. Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith3D/EuclideanDistanceTransform.png)
+
+***
 
 C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
 ![Polymer  monolith 3D. Containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith3D/ContainingBallRadii.png)
 
+***
+
 D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
 ![Polymer  monolith 3D. Pore ids and shared pixel types ids](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith3D/PoresThroatsInit.png)
+
+***
 
 E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
@@ -212,27 +232,35 @@ E. Pore ids and shared pixel types ids after watershed segmentation. These value
 
 ## 2.3. Silica monolith
 
-http://www.sciencedirect.com/science/article/pii/S0021967311017924
+In this section, we describe the application of the program to the reconstructed sample—silica monolith—which is described and analyzed in [these](http://www.sciencedirect.com/science/article/pii/S0021967311017924) [papers](http://www.sciencedirect.com/science/article/pii/S0021967313013721).
 
-http://www.sciencedirect.com/science/article/pii/S0021967313013721
+We will describe the application to the entire 3D reconstruction of the monolith at once.
 
-Application of this algorithm to Tibor’s monolith (3D) is below:
+***
 
 A. Initial monolith. White is solid, black is void.
 
 ![Silica monolith. Reconstruction](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/SilicaMonolith/Init.png)
 
+***
+
 B. Euclidean distance transform (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
 ![Silica monolith. Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/SilicaMonolith/EuclideanDistanceTransform.png)
+
+***
 
 C. Containing ball radii (square values). These values are interpreted as CMYK colors. Pure white is in solid pixels.
 
 ![Silica monolith. Containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/SilicaMonolith/ContainingBallRadii.png)
 
+***
+
 D. Pore ids and shared pixel types ids. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
 ![Silica monolith. Pore ids and shared pixel types ids](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/SilicaMonolith/PoresThroatsInit.png)
+
+***
 
 E. Pore ids and shared pixel types ids after watershed segmentation. These values are interpreted as CMYK colors. White refers to solid pixels. Cyan refers to pores, black refers to shared pixels.
 
