@@ -1,4 +1,4 @@
-This page describes the pore-throat analysis on a conceptual level.
+This page describes the pore-throat analysis on a conceptual level. Program execution (console parameters, config file, created files and folders) can be found in an accompanying document [Pore-throat analysis execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution).
 
 Table of contents:
 
