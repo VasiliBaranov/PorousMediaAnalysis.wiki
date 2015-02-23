@@ -67,7 +67,9 @@ This procedure is essentially equivalent to [depth-first propagation](http://en.
 
 Only those containing balls will start pores, which lie on locally maximum plateaus of the CBR field (no other pore will be able to reach pixels on such a plateau during propagation). If there are several containing balls on a plateau, only one of them will start a pore, other containing balls on this plateau will be covered by this pore before they will have been processed.
  
-We will call those containing balls that start pores as pore seeds. We will use these pore seeds in the next section to propagate pores with the watershed algorithm.
+We will call those containing balls that start pores as pore seeds. We will use these pore seeds in the next section to propagate pores with the watershed algorithm. 
+
+Please note that the brief description on the [home page](https://github.com/VasiliBaranov/PorousMediaAnalysis) contains a separate step of finding pore seeds, prior to the initial pore propagation and watershed segmentation. It is done for simplicity; in actual execution, pore seeds are determined during the initial pore propagation.
 
 If the exact configuration of these pores is not needed, the algorithm can simply be replaced with finding locally maximum plateaus in the CBR landscape to determine pore seeds.
 
@@ -92,7 +94,7 @@ FIG 1. Illustration of propagation through containing ball radii (CBR)
 
 In 3D, the areas of shared pixels are much larger and sometimes even consume more space than pores, which is of course not desired. Moreover, it makes coordination numbers unrealistic (pores spread largely and have a lot of connections with other pores). One of the possible solutions to the problem of too large coordination numbers is to modify the algorithm to produce somehow single-pixel shared boundaries. A natural solution is to implement a [watershed segmentation algorithm](http://en.wikipedia.org/wiki/Watershed_%28image_processing%29).
 
-There are several variants of the watershed algorithm. One of them corresponds to searching for the basins of attraction (through steepest descent) for attractors in a relief which is coded by values in each pixel (in our case, in a CBR field, taken with a negative sign). This procedure will produce results very similar to the ones from the previous section. Indeed, let’s look again at FIG 1. Here, orange cells belong only to pore A (according to algorithm from the previous), blue cells belong only to pore B, grey cells are shared.
+There are several variants of the watershed algorithm. One of them corresponds to searching for the basins of attraction (through steepest descent) for attractors in a relief which is coded by values in each pixel (in our case, in a CBR field, taken with a negative sign). This procedure will produce results very similar to the ones from the previous section. Indeed, let’s look again at [FIG 1](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#142-illustration-of-pore-propagation). Here, orange cells belong only to pore A (according to algorithm from the previous), blue cells belong only to pore B, grey cells are shared.
 
 ![Watershed incorrect](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/Watershed/Incorrect.png)
 
@@ -118,7 +120,7 @@ Then we increase water level to reach depth = 5, and all the pixels which are ne
 
 ### 1.5.2. Watershed implementation
 
-To do watershed, we need some initial water sources positions. TODO: ADDDDDD!!!!
+To do watershed, we need some initial water sources positions. These positions are taken as pore seeds determined during the [initial pore propagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#14-initial-pore-propagation).
 
 If the entire system can be loaded into computer memory, the watershed algorithm looks like follows.
 We will use a special “hierarchical queue”, a typical data structure used in the watershed implementations.([Bieniek & Moga 2000](http://www.sciencedirect.com/science/article/pii/S0031320399001545); [Meyer 1994](http://www.sciencedirect.com/science/article/pii/0165168494900604); [Meyer & Beucher 1990](http://www.sciencedirect.com/science/article/pii/104732039090014M)). It is a vector of [queues](http://en.wikipedia.org/wiki/Queue_%28abstract_data_type%29) of pixels to visit. Each queue contains pixels with the same depth (i.e., the containing ball radius). The index of the vector represents the depth of the pixels in the queue. The length of the queue is the maximum containing ball radius (or the maximum Euclidean distance) encountered in the monolith (it is known from previous steps). We could increase it by one (one additional element for zero distance), but pixels with zero distance are never processed, as they are solids.
