@@ -1,5 +1,23 @@
 This report describes execution of the pore-throat analysis, its API and several implications. It shall be read after the accompanying [Pore-throat analysis description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description).
 
+Table of contents:
+
+1. [Processing in chunks](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#1-processing-in-chunks)
+  1. [Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#11-euclidean-distance-transform)
+  1. [Finding containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#12-finding-containing-ball-radii)
+  1. [Initial pore propagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#13-initial-pore-propagation)
+  1. [Watershed through containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#14-watershed-through-containing-ball-radii)
+2. [Parallelization](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#2-parallelization)
+3. [Monolith resampling](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#3-monolith-resampling)
+4. [Program API](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#4-program-api)
+5. [Program execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#5-program-execution)
+  1. [Euclidean Distance Transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#51-euclidean-distance-transform)
+  1. [Remove Inner Balls](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#52-remove-inner-balls)
+  1. [Assign Pores and Throats](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#53-assign-pores-and-throats)
+  1. [Remarks](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#54-remarks)
+6. [Configuration file](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#6-configuration-file)
+7. [Processing of actual monoliths](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#7-processing-of-actual-monoliths)
+
 # 1. Processing in chunks
 
 If the monolith is too large, the first three algorithm steps may process the monolith in chunks. The last step, Watershed through containing ball radii, cannot do that. The amount of memory available to the program is specified in the configuration file (see below).
