@@ -1,4 +1,4 @@
-In this wiki, you may find detailed information on how the program PorousMediaAnalysis operates. A general overview is given on the [home page of the project](https://github.com/VasiliBaranov/PorousMediaAnalysis).
+In this wiki, you may find detailed information on how the program PorousMediaAnalysis operates, while a general overview is given on the [home page of the project](https://github.com/VasiliBaranov/PorousMediaAnalysis).
 
 # Conceptual program operation
 
