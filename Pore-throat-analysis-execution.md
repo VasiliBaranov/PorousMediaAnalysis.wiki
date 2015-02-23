@@ -194,8 +194,4 @@ Please note that, as mentioned, program stages shall be run sequentially: execut
 
 # 7. Processing of actual monoliths
 
-Actual monoliths from TODO: LINK require a lot of memory for the last stage (watershed segmentation). The largest one (TODO: Add size!), requires 106427 megabytes, i.e., ~104 gigabytes. Thus, the last stage for these monoliths can only be run on a supercomputer. As it turned out, it is easier to process all of the monoliths from LINK on a supercomputer. I used GWDG LINK.
-
-There is a restriction for supercomputer execution: program cannot run more than 48 hours. Using 64 cores allows doing all the processing even faster. E.g., finding containing balls (-rib option) is the most time consuming stage and finishes in ~10 hours for the largest monolith from LINK on GWDG (queue “fat”). Assigning pores and throats (-apt option) runs as a single-threaded program, and it requires ~6 hours for the same monolith on GWDG (the same queue “fat”).
-
-All the images were processed with D3Q27 lattice (see above).
+Actual monoliths from examples ([polymer](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#22-polymer-monolith) and [silica](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#23-silica-monolith)) require a lot of memory for the last stage (watershed segmentation). The largest one (2000x2000x818 pixels), requires ~70Gb. Thus, the last stage for these monoliths can only be run on a high-performance computing cluster. Usually there are restrictions on execution time on HPC clusters. Using many cores allows doing all the processing faster, because some steps are parallelized.
