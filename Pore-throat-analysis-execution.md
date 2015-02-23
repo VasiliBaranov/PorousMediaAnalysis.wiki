@@ -154,7 +154,7 @@ If you run a program stage without running all the needed previous stages, you w
 
 Currently there is no logic in the program to check existing folders and to check if the stage being run has already been executed (during a previous program run), so it will be executed again. I may add this check in the future.
 
-There is no automatic cleaning up before stage execution as well. I.e., if your previous program run finished unexpectedly and some of the intermediate results are stored on disk in folders, it is necessary to delete these folders manually before running the stage again. You may find the folders you have to delete in TABLE 1 above.
+There is no automatic cleaning up before stage execution as well. I.e., if your previous program run finished unexpectedly and some of the intermediate results are stored on disk in folders, it is necessary to delete these folders manually before running the stage again. You may find the folders you have to delete in the [table](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution#5-program-execution) above.
 
 If monolith resampling was finished, you do not have to delete the _Original_ folder, because then the images will be resampled twice.
 
