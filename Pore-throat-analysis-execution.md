@@ -117,7 +117,7 @@ There might be a certain confusion in naming, as under maximum balls I mean here
 
 ## 5.3. Assign Pores and Throats
 
-This execution stage will perform both initial pore propagation and watershed segmentation.
+This execution stage will perform both the [initial pore propagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#14-initial-pore-propagation) and [watershed segmentation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#15-watershed-through-containing-ball-radii). This is merely for historical reasons, though may lead to some confusion.
 
 ### 5.3.1. Initial pore propagation
 
