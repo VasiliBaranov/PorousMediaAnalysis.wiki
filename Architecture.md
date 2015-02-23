@@ -2,10 +2,10 @@ This document describes high-level architecture of the PorousMediaAnalysis proje
 
 Table of Contents:
 
-1. [General points](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Architecture#i-general-points)
-2. [Points specific to the project](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Architecture#ii-points-specific-to-the-project)
+1. [General points](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Architecture#1-general-points)
+2. [Points specific to the project](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Architecture#2-points-specific-to-the-project)
 
-# I. General points
+# 1. General points
 
 1. Object-oriented programming (OOP) is used, test-driven development (TDD) is used (or at least 
 the program is designed to support TDD), interface-driven development is used. Domain-driven design is 
@@ -53,7 +53,7 @@ constructors and assignment operators. They are explicilty disallowed for most o
 it to the constructor or create inside a constructor, not create it by value (though it still 
 conforms to the single owner principle), because it allows TDD (supplying stubs or mocks).
 
-# II. Points specific to the project
+# 2. Points specific to the project
 
 1. General architecture. 
 It's a standard layered architecture, common in Domain Driven Design (see, e.g. [Domain Driven 
