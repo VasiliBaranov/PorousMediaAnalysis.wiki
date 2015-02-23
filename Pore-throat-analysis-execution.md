@@ -1,18 +1,18 @@
 This report describes execution of the pore-throat analysis, its API and several implications. It shall be read after the accompanying [Pore-throat analysis description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description).
 
-# Processing in chunks
+# 1. Processing in chunks
 
 If the monolith is too large, the first three algorithm steps may process the monolith in chunks. The last step, Watershed through containing ball radii, cannot do that. The amount of memory available to the program is specified in the configuration file (see below).
 
-## Euclidean distance transform
+## 1.1. Euclidean distance transform
 
 The algorithm works in two steps: (i) determining the EDT in XY planes separately; (ii) determining final EDT along the Z lines for fixed X and Y values. Each step can thus process the monolith in chunks: (i) at the first step, chunks shall cover entire XY plane; (ii) at the second step, chunks shall cover the entire monolith in Z direction.
 
-## Finding containing ball radii
+## 1.2. Finding containing ball radii
 
 Containing ball radii can also be assigned chunk by chunk, we only need to load margins around chunks, so that the ball at the boundary of a chunk may set pixels belonging to it in the margin of the chunk. I.e., if we select the width of the margin as the maximum Euclidean distance from the previous step, we never miss a pixel.
 
-## Initial pore propagation
+## 1.3. Initial pore propagation
 
 Initial pore propagation procedure allows processing the image pore by pore instead of setting all the pores simultaneously. It is also becomes possible to process large monoliths in chunks:
 
@@ -23,21 +23,21 @@ Initial pore propagation procedure allows processing the image pore by pore inst
 
 Margin is selected in a way to ensure that none of the pores that starts in the chunk propagates outside of the margin. I usually selected four maximum Euclidean distances as margin width. The exact value is adjustable in the configuration file of the program.
 
-## Watershed through containing ball radii
+## 1.4. Watershed through containing ball radii
 
 As far as watershed boundaries are determined by propagating all the pores simultaneously, I did not find a fast and easy to understand version of the algorithm to process the monolith in chunks. Unfortunately, this step requires the entire monolith to be loaded in memory.
 
-# Parallelization
+# 2. Parallelization
 
 I implemented parallelization of several steps, i.e., computation is done in several threads. All threads use common (shared) memory. The number of threads available to the program is specified in the configuration file (see below).
 
 Parallelization works for Euclidean distance transform and containing ball radii computation. It is possible to do this for initial pore assignment and probably for watershed segmentation, but I did not do this. Parallelization is implemented using the [OpenMP](http://en.wikipedia.org/wiki/OpenMP) technology.
 
-# Monolith resampling
+# 3. Monolith resampling
 
 If pixels in the initial monolith are not cubic, the monolith is resampled to have cubic pixels. Cubic pixel side is equal to the minimum side of the initial pixel. Pixels are resampled using nearest-neighbor interpolation. Initial pixel size is specified in the configuration file (see below).
 
-# Program API
+# 4. Program API
 
 The program is a console C++ program.
 
@@ -50,7 +50,7 @@ Console parameter  | Short meaning or execution stage  | Meaning
 -apt  | Assign Pores and Throats  | Assigns pores and shared pixels: (i) does initial pore propagation; then (ii) does watershed segmentation
 -all  | Do all of the above  | Does all the steps above (in top to bottom order)
 
-# Program execution
+# 5. Program execution
 
 The program searches recursively files “_config.txt_” in the working folder (the folder, from where the executable was called). The working folder is included in search. The structure of the configuration file is described later.
 
@@ -66,7 +66,7 @@ Console parameter  | Created folders | Created files
 -rib  | ContainingBallRadiiSquares, ContainingBallCoordinatesX, ContainingBallCoordinatesY, ContainingBallCoordinatesZ, IsMaximumBall  | 
 -apt  | PoreThroatIds, PoreThroatIdsWatershed  | pores.txt, sharedPixelTypes.txt, poresWatershed.txt, sharedPixelTypesWatershed.txt
 
-## Euclidean Distance Transform
+## 5.1. Euclidean Distance Transform
 
 If pixels are not cubic, the monolith is first resampled. Initial images are moved to a folder “_Original_” (created alongside the _config.txt_ file and _Images_ folder) and the folder “_Images_” is populated with resampled images. If the _Original_ folder already exists, the program assumes that the _Images_ folder contains the resampled monolith and the monolith is not resampled again.
 
@@ -80,7 +80,7 @@ This scheme leads to a certain peculiarity: the value 256 is represented as 1 in
 
 Void pixels always have EDT value larger than zero. Solid pixels have exactly zero EDT. Thus, they are white in EDT images.
 
-## Remove Inner Balls
+## 5.2. Remove Inner Balls
 
 At this stage, containing balls are found (or “inner” balls are removed). This stage creates several folders along with the _config.txt_ files: _ContainingBallRadiiSquares_, ContainingBallCoordinatesX, _ContainingBallCoordinatesY_, and _ContainingBallCoordinatesZ_. Each of the folders has images with the same names as in the _Images_ folder.
 
@@ -97,11 +97,11 @@ On this stage, one more folder is created, _IsMaximumBall_. It contains images w
 
 There might be a certain confusion in naming, as under maximum balls I mean here containing balls, not the maximum balls in a slightly more general sense of (Dong & Blunt 2009). TODO: maybe I shall improve it.
 
-## Assign Pores and Throats
+## 5.3. Assign Pores and Throats
 
 This execution stage will perform both initial pore propagation and watershed segmentation.
 
-### Initial pore propagation
+### 5.3.1. Initial pore propagation
 
 At this point, _PoreThroatIds_ folder will be created. It contains images with the same names as “_Images_” folder. Each pixel contains the entity id, which this pixel was assigned to. Entity can be either a pore or a shared pixel (pixel, shared among several pores). Solid pixels contain zero values. IDs are integer numbers. As before, image metadata specifies that these integers shall be treated like CMYK images.
 
@@ -126,11 +126,11 @@ Here,
 1. **Volume**—the number of pixels that belong to this shared pixel type
 1. **PoreId1 PoreId2…** — ids of pores that are shared with pixels of this type (these ids are separated with spaces)
 
-### Watershed segmentation
+### 5.3.2. Watershed segmentation
 
 At this point, _PoreThroatIdsWatershed_ folder will be created, as well as _poresWatershed.txt_ and _sharedPixelTypesWatershed.txt_. These files and folders have the same meaning and format as in the Initial pore propagation section, but only for another segmentation algorithm.
 
-## Remarks
+## 5.4. Remarks
 
 If you run a program stage without running all the needed previous stages, you will get errors.
 
@@ -142,7 +142,7 @@ If monolith resampling was finished, you do not have to delete the _Original_ fo
 
 The very first stage, -edt, creates one more additional file for internal usage, intermediateStatistics.txt. It is then updated by other stages. It shall not be deleted.
 
-# Configuration file
+# 6. Configuration file
 
 Each monolith to be processed shall be accompanied with a _config.txt_ file, which shall look somewhat like this:
 
@@ -174,7 +174,7 @@ The only easy way to determine how much memory is needed for a given program ste
 
 Please note that, as mentioned, program stages shall be run sequentially: execution of stages, as well as memory calculations of a current stage depend on execution results of previous stages.
 
-# Processing of actual monoliths
+# 7. Processing of actual monoliths
 
 Actual monoliths from TODO: LINK require a lot of memory for the last stage (watershed segmentation). The largest one (TODO: Add size!), requires 106427 megabytes, i.e., ~104 gigabytes. Thus, the last stage for these monoliths can only be run on a supercomputer. As it turned out, it is easier to process all of the monoliths from LINK on a supercomputer. I used GWDG LINK.
 
