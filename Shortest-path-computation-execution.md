@@ -2,8 +2,8 @@ This page describes the execution of the shortest paths computation, its API and
 
 Table of contents:
 
-1. API
-2. Output file formats
+1. [API](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-execution#1-api)
+2. [Output file formats](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-execution#2-output-file-formats)
 
 # 1. API
 
