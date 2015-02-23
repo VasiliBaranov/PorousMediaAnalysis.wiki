@@ -2,9 +2,9 @@ This document describes how to edit and build the PorousMediaAnalysis project.
 
 Table of Contents:
 
-1. Reading and editing
-2. Compiling
-3. Recommended workflow for Windows
+1. [Reading and editing](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Compilation#i-reading-and-editing)
+2. [Compiling and linking](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Compilation#ii-compiling-and-linking)
+3. [Recommended workflow for Windows](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Compilation#iii-recommended-workflow-at-least-for-windows)
 
 # I. Reading and editing
 
