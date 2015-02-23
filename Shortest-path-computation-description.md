@@ -1,8 +1,8 @@
 This section gives the shortest path computation on a conceptual level. It is accompanied by a separate document ([Shortest path computation execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-execution)) with program execution description (console parameters, created files or folders, etc).
 
 Table of contents:
-1. Algorithm
-2. Selection of the starting pixel
+1. [Algorithm](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-description#1-algorithm)
+2. [Selection of the starting pixel](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-description#2-selection-of-the-starting-pixel)
 
 # 1. Algorithm
 
