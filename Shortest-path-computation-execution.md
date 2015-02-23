@@ -1,6 +1,11 @@
-This page describes execution of the shortest paths computation, its API and several implications. It shall be read after the accompanying [Shortest path computation description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-description).
+This page describes the execution of the shortest paths computation, its API and several implications. It shall be read after the accompanying [Shortest path computation description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-description).
 
-# Program API
+Table of contents:
+
+1. API
+2. Output file formats
+
+# 1. API
 
 The PorousMediaAnalysis program shall be run with the “-spd” option.
 
@@ -14,7 +19,7 @@ Console parameter  | Created folders  | Created files
 ------------- | ------------- | -------------
 -spd  | Original, if resampling occurs; CavityIds; ShortestPathDistances  | cavityDescriptions.txt
 
-# Output file formats
+# 2. Output file formats
 
 At the end of the execution, the _ShortestPathDistances_ and _CavityIds_ folders will be created. Both contain images with the same names as in the Images folder (so that the images in the new folders and the Images folder have one-to-one correspondence).
 
