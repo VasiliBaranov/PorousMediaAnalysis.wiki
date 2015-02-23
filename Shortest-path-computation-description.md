@@ -17,7 +17,7 @@ The program operates as follows:
 4. If we could not reach all the six walls of the monolith, we select the next unprocessed void pixel as close to the center as possible and run the Dijkstra’s algorithm again, until we find a starting pixel that is in the cavity that contacts all the six monolith walls
 5. If there are no unprocessed void pixels and we have not reached all the six monolith walls  in a single propagation, the algorithm terminates
 
-This algorithm may leave some cavities unprocessed. This happens when we encounter a cavity that reaches all the walls and terminate the program before processing all the cavities. This logic can easily be changed in the code (to processing all the cavities, until no void pixels are left), but i did not do it to make processing faster.
+This algorithm may leave some cavities unprocessed. This happens when we encounter a cavity that reaches all the walls and terminate the program before processing all the cavities. This logic can easily be changed in the code (to processing all the cavities, until no void pixels are left), but i did not do it to make processing slightly faster.
 
 # 2. Selection of the starting pixel
 
