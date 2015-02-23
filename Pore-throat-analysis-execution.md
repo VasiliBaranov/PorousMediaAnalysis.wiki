@@ -1,4 +1,4 @@
-This report describes execution of the pore-throat analysis, its API and several implications. It shall be read after the accompanying [Pore-throat analysis description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description).
+This page describes execution of the pore-throat analysis, its API and several implications. It shall be read after the accompanying [Pore-throat analysis description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description).
 
 Table of contents:
 
