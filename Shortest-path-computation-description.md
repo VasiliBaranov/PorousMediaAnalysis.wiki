@@ -1,4 +1,10 @@
-# Algorithm
+This section gives the shortest path computation on a conceptual level. It is accompanied by a separate document ([Shortest path computation execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Shortest-path-computation-execution)) with program execution description (console parameters, created files or folders, etc).
+
+Table of contents:
+1. Algorithm
+2. Selection of the starting pixel
+
+# 1. Algorithm
 
 I calculate the [shortest distances](http://en.wikipedia.org/wiki/Shortest_path_problem) for each void pixel in the monolith (except for pixels some unreachable cavities) from a certain single starting pixel.
 
@@ -12,7 +18,7 @@ The program operates as follows:
 
 This algorithm may leave some cavities unprocessed. This happens when we encounter a cavity that reaches all the walls and terminate the program before processing all the cavities. This logic can easily be changed (to processing all the cavities, until no void pixels are left).
 
-# Selection of the starting pixel
+# 2. Selection of the starting pixel
 
 1. We determine the center pixel of the monolith
 2. If this pixel is void, we start the shortest path algorithm from this pixel
