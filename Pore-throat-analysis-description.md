@@ -1,15 +1,28 @@
-This page describes the final version of the pore-throat analysis on a conceptual level.
+This page describes the pore-throat analysis on a conceptual level.
 
-# Pore-throat detection algorithm
+Table of contents:
 
-## Steps overview
+1. [Pore-throat detection algorithm](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#pore-throat-detection-algorithm)
+  1. [Steps overview](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#steps-overview)
+  1. [Euclidean distance transform](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#euclidean-distance-transform)
+  1. [Finding containing sphere radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#finding-containing-sphere-radii)
+  1. [Initial pore propagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#initial-pore-propagation)
+  1. [Watershed through containing ball radii](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#watershed-through-containing-ball-radii)
+2. [Examples](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#examples)
+  1. [Color coding](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#color-coding)
+  1. [Polymer monolith](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#color-coding#polymer-monolith)
+  1. [Silica monolith](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#color-coding#silica-monolith)
+
+# 1. Pore-throat detection algorithm
+
+## 1.1. Steps overview
 
 1. Do Euclidean distance transform (EDT)
 2. Find containing balls, containing ball radii for each pixel
 3. Do pore propagation through containing ball radii, track pore seeds (i.e., starting pixels, propagation from which will cover the entire pore)
 4. Do watershed propagation through containing ball radii, using these pore seeds as water sources
 
-## Euclidean distance transform
+## 1.2. Euclidean distance transform
 Euclidean distance transform finds the distance to the closest solid pixel for each void pixel (i.e., the largest inscribed sphere).
 
 The algorithm works as described in the very beginning (only introduction) of the paper ([Meijster et al. 2000](http://link.springer.com/chapter/10.1007/0-306-47025-X_36)). It can be made even faster, if the entire algorithm is implemented, but the program will be hardly understandable. 
@@ -20,7 +33,7 @@ In the review of 2008, conclusion is the most valuable. It shows that the fastes
 
 In the review of 2011, the most important are Table 3 and Figure 4. The FEED algorithm shall be excluded, as it is the one of the authors and it is not actually generic. The data show that the fastest exact EDT algorithms are the one of Maurer (and, automatically, Meijster) and a new algorithm, LLT ([Lucet 2009](http://www.sciencedirect.com/science/article/pii/S0262885606003647)). The last one is slightly faster, it uses the Legendre transform, but it seems to be easier for implementation than the one of Meijster.
 
-## Finding containing sphere radii
+## 1.3. Finding containing sphere radii
 
 Each pixel can be associated with a ball that is centered in this pixel and has a radius equal to the EDT value in this pixel. I.e., this ball will touch the nearest solid surface from this pixel.
 
@@ -34,7 +47,9 @@ Assignment of containing balls to pixels is not unique if a pixel is covered by 
 
 After all the containing balls have been assigned, it is possible to detect and mark those pixels that serve as centers of containing balls.
 
-## Initial pore propagation
+## 1.4. Initial pore propagation
+
+### 1.4.1. Pore propagation idea
 
 After the CBR field is specified for all the pixels, it is possible to determine pores through pixel-by-pixel propagation. The algorithm looks like this:
 
@@ -56,7 +71,7 @@ We will call those containing balls that start pores as pore seeds. We will use 
 
 If the exact configuration of these pores is not needed, the algorithm can simply be replaced with finding locally maximum plateaus in the CBR landscape to determine pore seeds.
 
-### Illustration of pore propagation
+### 1.4.2. Illustration of pore propagation
 
 Let’s imagine that pixels in the image have the following containing ball radii:
 
@@ -71,7 +86,9 @@ After propagation from pore B, some pixels are marked as shared (grey), some bel
 ![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagation/Right.png)
 FIG 1. Illustration of propagation through containing ball radii (CBR)
 
-## Watershed through containing ball radii
+## 1.5. Watershed through containing ball radii
+
+### 1.5.1. Watershed idea
 
 In 3D, the areas of shared pixels are much larger and sometimes even consume more space than pores, which is of course not desired. Moreover, it makes coordination numbers unrealistic (pores spread largely and have a lot of connections with other pores). One of the possible solutions to the problem of too large coordination numbers is to modify the algorithm to produce somehow single-pixel shared boundaries. A natural solution is to implement a [watershed segmentation algorithm](http://en.wikipedia.org/wiki/Watershed_%28image_processing%29).
 
@@ -99,7 +116,7 @@ Then we increase water level to reach depth = 5, and all the pixels which are ne
 
 ![Watershed second step](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/Watershed/SecondStep.png)
 
-### Watershed implementation
+### 1.5.2. Watershed implementation
 
 To do watershed, we need some initial water sources positions. TODO: ADDDDDD!!!!
 
@@ -127,9 +144,9 @@ This algorithm works as a series of [breadth-first searches](http://en.wikipedia
 
 This implementation does not use explicit local iterations (the ones explained above), because breadth-first searches maintain them implicitly. So two-breadth first searches from different pore seeds (water sources) will meet at centers of plateaus between them.
 
-# Examples
+# 2. Examples
 
-## Color coding
+## 2.1. Color coding
 
 EDT and CBR square values are stored directly in images. Image metadata only specify that these values shall be interpreted as CMYK colors. It allows inspecting the results visually and avoids any additional visualization overhead.
 
@@ -139,11 +156,11 @@ This scheme leads to a certain peculiarity: the value 256 is represented as 1 in
 
 To make pore ids and shared pixel ids distinguishable, pore ids start from 127 (strong cyan) and are increased. When pore id reaches 255, the next one is 256 + 127 (strong cyan and strong magenta). It makes all the pores visible. Shared pixel type ids are started from the maximum value of unsigned integers and are decreased. It corresponds to black colors. Thus, pores and shared pixels are well distinguishable from each other and from white solid pixels.
 
-## First reconstruction
+## 2.2. Polymer monolith
 
 http://www.sciencedirect.com/science/article/pii/S1369702114002533
 
-### Single 2D image
+### 2.2.1. Single 2D image
 
 Application of this algorithm to a single 2D image from Tibor's!!!
 
@@ -167,7 +184,7 @@ E. Pore ids and shared pixel types ids after watershed segmentation. These value
 
 ![Polymer  monolith 2D. Pore ids and shared pixel types ids after watershed](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith2D/PoresThroatsWatershed.png)
 
-### 3D reconstruction
+### 2.2.2. 3D reconstruction
 
 Application of this algorithm to Tibor’s monolith (3D) is below:
 
@@ -191,7 +208,7 @@ E. Pore ids and shared pixel types ids after watershed segmentation. These value
 
 ![Polymer  monolith 3D. Pore ids and shared pixel types ids after watershed](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PolymerMonolith3D/PoresThroatsWatershed.png)
 
-## Kristof’s monolith
+## 2.3. Silica monolith
 
 http://www.sciencedirect.com/science/article/pii/S0021967311017924
 
