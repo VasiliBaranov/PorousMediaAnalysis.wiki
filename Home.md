@@ -16,4 +16,4 @@ In this wiki, you may find detailed information on how the program PorousMediaAn
 
 [Architecture](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Architecture) describes a high-level architecture of the project.
 
-[Compilation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Compilation) describes how to edit and build the PorousMediaAnalysis project.
+[Compilation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Compilation) describes how to edit and build the PorousMediaAnalysis project. **Please read** it because compilation on nix systems may require some precaution due to a bug in Eclipse.
