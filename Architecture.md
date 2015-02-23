@@ -2,8 +2,8 @@ This document describes high-level architecture of the PorousMediaAnalysis proje
 
 Table of Contents:
 
-1. General points
-2. Points specific to the project
+1. [General points](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Architecture#i-general-points)
+2. [Points specific to the project](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Architecture#ii-points-specific-to-the-project)
 
 # I. General points
 
