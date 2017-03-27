@@ -1,4 +1,4 @@
-This page describes execution of the pore-throat analysis, its API and several implications. It shall be read after the accompanying [Pore-throat analysis description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description).
+This page describes execution of the pore-throat analysis, its API and several implications. It shall be read after the accompanying [Pore-throat analysis description](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description). For sample configs and results, see the [Example](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Example/) folder (the [Expected results from -all](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Example/Expected%20results%20from%20-all) subfolder represents the pore-throat analysis). Scripts to interpret the results can be found in [the corresponding folder](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Matlab%20scripts%20for%20tiff%20reinterpreting).
 
 Table of contents:
 
@@ -162,17 +162,13 @@ The very first stage, -edt, creates one more additional file for internal usage,
 
 # 6. Configuration file
 
-Each monolith to be processed shall be accompanied with a _config.txt_ file, which shall look somewhat like this:
+Each monolith to be processed shall be accompanied with a _config.txt_ file, which shall look somewhat like this (see also the [example](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Example/config.txt)):
 
-Resolution of initial images: 30 30 125.9
-
-Available memory in megabytes: 2000
-
-Max ratio of pore radius to seed radius: 4.0
-
-Use D3Q7 stencil: 0
-
-Number of threads: 64
+> Resolution of initial images: 30 30 125.9 <br>
+> Available memory in megabytes: 2000 <br>
+> Max ratio of pore radius to seed radius: 4.0 <br>
+> Use D3Q7 stencil: 0 <br>
+> Number of threads: 64
 
 Here,
 
