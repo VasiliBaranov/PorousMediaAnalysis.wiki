@@ -95,6 +95,12 @@ After propagation from pore B, some pixels are marked as shared (grey), some bel
 ![PorePropagationInit](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/PorePropagation/Right.png)
 FIG 1. Illustration of propagation through containing ball radii (CBR)
 
+### 1.4.2. Illustration of EDT, Containing ball/sphere radii (local thickness), and initial pore propagation
+
+![SchematicEdt_LocalThickness_InitPropagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/Watershed/SchematicEdt_LocalThickness_InitPropagation.png)
+
+Red and blue lines represent different pores. The relief in Panel C is slightly shifted below. Panels A-C here correspond to the panels B-D in the image from Steps overview.
+
 ## 1.5. Watershed through containing ball radii
 
 ### 1.5.1. Watershed idea
@@ -125,7 +131,13 @@ Then we increase water level to reach depth = 5, and all the pixels which are ne
 
 ![Watershed second step](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/Watershed/SecondStep.png)
 
-### 1.5.2. Watershed implementation
+### 1.5.2. Watershed illustration
+
+![SchematicWatershed](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/Watershed/SchematicWatershed.png)
+
+Black lines represent the relief (in our case, of "minus CBR"/"minus local thickness"). Circles of different color represent voxels belonging to different pores. Solid circles are watershed boundary voxels at a given iteration, empty circles are internal pore voxels.
+
+### 1.5.3. Watershed implementation
 
 To do watershed, we need some initial water sources positions. These positions are taken as pore seeds determined during the [initial pore propagation](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-description#14-initial-pore-propagation).
 
