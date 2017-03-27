@@ -1,4 +1,4 @@
-This page describes the pore-throat analysis on a conceptual level. Program execution (console parameters, config file, created files and folders) can be found in an accompanying document [Pore-throat analysis execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution).
+This page describes the pore-throat analysis on a conceptual level. Program execution (console parameters, config file, created files and folders) can be found in an accompanying document [Pore-throat analysis execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution). For "real" sample results, see the [Example](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Example/) folder (the [Expected results from -all](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Example/Expected%20results%20from%20-all) subfolder represents the pore-throat analysis). Scripts to interpret the resulting tiffs can be found in [the corresponding folder](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Matlab%20scripts%20for%20tiff%20reinterpreting).
 
 Table of contents:
 
@@ -148,11 +148,13 @@ This implementation does not use explicit local iterations (the ones explained a
 
 # 2. Examples
 
+For "real" sample results, see the [Example](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Example/) folder (the [Expected results from -all](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Example/Expected%20results%20from%20-all) subfolder represents the pore-throat analysis).
+
 ## 2.1. Color coding
 
 EDT and CBR square values are stored directly in images. Image metadata only specify that these values shall be interpreted as CMYK colors. It allows inspecting the results visually and avoids any additional visualization overhead.
 
-EDT and CBR values are stored as unsigned integers (four bytes per pixel). CMYK color coding also requires exactly four bytes per pixel. Each byte represents a corresponding color: the first byte is cyan, the second one is magenta, the third one is yellow, and the last one is black. CMYK is subtractive scheme. I.e., zero value in a byte corresponds to a white pixel. The larger is the value, the more you “subtract” from the white color. So the value 255 in the byte for magenta is the strongest magenta. The value 255 in the entire integer (the byte for cyan is covered with ones, all other bytes are zero) corresponds to the pure cyan.
+EDT and CBR values are stored as unsigned integers (four bytes per pixel). CMYK color coding also requires exactly four bytes per pixel. Each byte represents a corresponding color: the first byte is cyan, the second one is magenta, the third one is yellow, and the last one is black. CMYK is subtractive scheme. I.e., zero value in a byte corresponds to a white pixel. The larger is the value, the more you “subtract” from the white color. So the value 255 in the byte for magenta is the strongest magenta. The value 255 in the entire integer (the byte for cyan is covered with ones, all other bytes are zero) corresponds to the pure cyan. Scripts for interpreting CMYK-encoded tiffs can be found in [the corresponding folder](https://github.com/VasiliBaranov/PorousMediaAnalysis/tree/master/Docs/Matlab%20scripts%20for%20tiff%20reinterpreting).
 
 This scheme leads to a certain peculiarity: the value 256 is represented as 1 in the byte for magenta + 1 in the byte for cyan (256 = 255 * 1 + 1), which means that neither magenta nor cyan are pronounced, and the pixel is almost white. It explains white “isosurface” lines in figures for EDT below and almost white containing ball radii in below.
 
