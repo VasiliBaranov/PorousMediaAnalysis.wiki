@@ -7,7 +7,11 @@ Table of contents:
 
 # 1. Algorithm
 
-I calculate the [shortest distances](http://en.wikipedia.org/wiki/Shortest_path_problem) for each void pixel in the monolith (except for pixels some unreachable cavities) from a certain single starting pixel.
+I calculate the [shortest distances](http://en.wikipedia.org/wiki/Shortest_path_problem) for each void pixel in the monolith (except for pixels some unreachable cavities) from a certain single starting pixel. The result looks like this (white—solid):
+
+![Shortest paths](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/ShortestPaths.png)
+
+This is the reproduction of [Fig. 8](http://pubs.rsc.org/en/content/articlehtml/2016/nj/c5nj02814k#imgfig8) from [Hormann et al., 2015](http://pubs.rsc.org/en/content/articlelanding/2016/nj/c5nj02814k).
 
 The program operates as follows:
 
