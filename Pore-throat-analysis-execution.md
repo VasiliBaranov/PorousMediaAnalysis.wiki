@@ -72,7 +72,7 @@ Console parameter  | Short meaning or execution stage  | Meaning
 
 The program searches recursively files “_config.txt_” in the working folder (the folder, from where the executable was called). The working folder is included in search. The structure of the configuration file is described later.
 
-The program expects a folder “_Images_” along with each configuration file. It shall contain images of monolith slices along the Z direction. Images shall be 8-bit tiff files. Value 255 (white) shall encode monolith pixels and value 0 shall encode void pixels.
+The program expects a folder “_Images_” along with each configuration file. It shall contain images of monolith slices along the Z direction. Images shall be 8-bit tiff files. Value 255 (white) shall encode monolith pixels and value 0 shall encode void pixels. The tiff images shall have the normal lookup table, not the inverted one (see the [inverted solid/void problem](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Known-problems#inverted-colorsinverted-solid-void)).
 
 Next sections specify what happens on each stage of program execution (each corresponds to a single console parameter). Stage “Remove Inner Balls” assumes that “Euclidean Distance Transform” has already been performed. Stage “Assign Pores and Throats” assumes that “Euclidean Distance Transform” and “Remove Inner Balls” have been performed.
 
