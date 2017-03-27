@@ -22,6 +22,11 @@ Table of contents:
 3. Do pore propagation through containing ball radii, track pore seeds (i.e., starting pixels, propagation from which will cover the entire pore)
 4. Do watershed propagation through containing ball radii, using these pore seeds as water sources
 
+These steps correspond to panels B-E in the following image:
+![Complete execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/blob/master/Docs/Wiki/Images/CompleteExecution.png)
+Panel A encodes the original geometry (black—void, white—solid).
+This image is equivalent to [Fig. 3](http://pubs.rsc.org/en/content/articlehtml/2016/nj/c5nj02814k#imgfig3) in [Hormann et al., 2015](http://pubs.rsc.org/en/content/articlelanding/2016/nj/c5nj02814k).
+
 ## 1.2. Euclidean distance transform
 Euclidean distance transform finds the distance to the closest solid pixel for each void pixel (i.e., the largest inscribed sphere).
 
