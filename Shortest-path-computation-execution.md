@@ -9,9 +9,9 @@ Table of contents:
 
 The PorousMediaAnalysis program shall be run with the “-spd” option.
 
-The algorithm mostly runs in a single thread. The configuration file format is the same as for the segmentation processing (see the “Program execution” document).
+The algorithm mostly runs in a single thread. The configuration file format is the same as for the segmentation processing (see the [pore-throat analysis execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution)).
 
-The algorithm runs over the resampled monolith (so that the pixels of the monolith are cubic). If resampling has not been done, it does it at first. For resampling details, as well as for the input file formats, see the “Program execution” document.
+The algorithm runs over the resampled monolith (so that the pixels of the monolith are cubic). If resampling has not been done, it does it at first. For resampling details, as well as for the input file formats (see the [pore-throat analysis execution](https://github.com/VasiliBaranov/PorousMediaAnalysis/wiki/Pore-throat-analysis-execution)).
 
 At the output, the following files and folders are generated
 
