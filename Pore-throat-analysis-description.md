@@ -27,6 +27,8 @@ These steps correspond to panels B-E in the following image:
 Panel A encodes the original geometry (black—void, white—solid).
 This image is equivalent to [Fig. 3](http://pubs.rsc.org/en/content/articlehtml/2016/nj/c5nj02814k#imgfig3) in [Hormann et al., 2015](http://pubs.rsc.org/en/content/articlelanding/2016/nj/c5nj02814k).
 
+Radii of "containing balls" from step 3 are often called [local thickness](https://imagej.net/Local_Thickness). Euclidean Distance Transform, local thickness, and some variants of watershed segmentation can be done in [ImageJ](https://imagej.nih.gov/ij/) as well. But ImageJ is slow and can not handle (at all or at least efficiently) relatively large geometries.
+
 ## 1.2. Euclidean distance transform
 Euclidean distance transform finds the distance to the closest solid pixel for each void pixel (i.e., the largest inscribed sphere).
 
